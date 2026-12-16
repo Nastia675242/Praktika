@@ -9,19 +9,28 @@ import ProfileScreen from '../screens/ProfileScreen';
 
 const Tab = createBottomTabNavigator();
 
-export default function TabNavigator() {
+export default function MainTabNavigator() {
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
-        headerShown: false, // отключаем стандартную шапку
-        tabBarActiveTintColor: colors.main,
-        tabBarInactiveTintColor: colors.inactive,
-        tabBarIcon: ({ color, size }) => {
+        headerShown: false,
+        tabBarActiveTintColor: colors.PRIMARY,
+        tabBarInactiveTintColor: colors.TEXT_MUTED,
+        tabBarStyle: {
+          height: 64,
+          paddingTop: 8,
+          paddingBottom: 8,
+          backgroundColor: colors.CARD,
+          borderTopWidth: 1,
+          borderTopColor: colors.BORDER,
+          elevation: 8, // тень на Android
+        },
+        tabBarIcon: ({ focused, color, size }) => {
           let iconName;
-          if (route.name === 'Search') iconName = 'search-outline';
-          if (route.name === 'Lessons') iconName = 'calendar-outline';
-          if (route.name === 'Chats') iconName = 'chatbubble-outline';
-          if (route.name === 'Profile') iconName = 'person-outline';
+          if (route.name === 'Search') iconName = focused ? 'search' : 'search-outline';
+          if (route.name === 'Lessons') iconName = focused ? 'calendar' : 'calendar-outline';
+          if (route.name === 'Chats') iconName = focused ? 'chatbubble' : 'chatbubble-outline';
+          if (route.name === 'Profile') iconName = focused ? 'person' : 'person-outline';
           return <Ionicons name={iconName} size={size} color={color} />;
         },
       })}
