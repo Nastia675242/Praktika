@@ -14,6 +14,7 @@ export default function MainTabNavigator() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
+        animation: 'fade',
         tabBarActiveTintColor: colors.PRIMARY,
         tabBarInactiveTintColor: colors.TEXT_MUTED,
         tabBarStyle: {
